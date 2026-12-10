@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const DEFAULT_CONFIGURED_GITHUB_REPO = 'darksilv3rmarvel-arch/Nova-Android';
+export const DEFAULT_CONFIGURED_GITHUB_REPO = 'darksilv3rmarvel-arch/Aggiornamento-';
 
 export function normalizeGithubRepoSlug(raw: string): string | null {
   let trimmed = raw.trim();

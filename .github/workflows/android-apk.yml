@@ -236,8 +236,15 @@ jobs:
             ./gradlew assembleRelease \
               -PNOVA_VERSION_CODE="${NOVA_VERSION_CODE}" \
               -PNOVA_VERSION_NAME="${NOVA_VERSION_NAME}" \
-              --no-daemon
-            cp "app/build/outputs/apk/release/app-release.apk" "${OUT_DIR}/${APK_FILENAME}"
+              --no-daemon \
+              --stacktrace \
+              --console=plain
+            APK_SRC="app/build/outputs/apk/release/app-release.apk"
+            if [ ! -f "${APK_SRC}" ]; then
+              APK_SRC=$(find app/build/outputs/apk -name '*.apk' -type f | head -n 1 || true)
+            fi
+            test -f "${APK_SRC}"
+            cp "${APK_SRC}" "${OUT_DIR}/${APK_FILENAME}"
             APKSIGNER="${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools/36.0.0/apksigner"
             if [ -x "${APKSIGNER}" ]; then
               "${APKSIGNER}" verify --verbose "${OUT_DIR}/${APK_FILENAME}"
@@ -246,15 +253,24 @@ jobs:
               ./gradlew bundleRelease \
                 -PNOVA_VERSION_CODE="${NOVA_VERSION_CODE}" \
                 -PNOVA_VERSION_NAME="${NOVA_VERSION_NAME}" \
-                --no-daemon
+                --no-daemon \
+                --stacktrace \
+                --console=plain
               cp "app/build/outputs/bundle/release/app-release.aab" "${OUT_DIR}/${AAB_FILENAME}"
             fi
           else
             ./gradlew assembleDebug \
               -PNOVA_VERSION_CODE="${NOVA_VERSION_CODE}" \
               -PNOVA_VERSION_NAME="${NOVA_VERSION_NAME}" \
-              --no-daemon
-            cp "app/build/outputs/apk/debug/app-debug.apk" "${OUT_DIR}/${APK_FILENAME}"
+              --no-daemon \
+              --stacktrace \
+              --console=plain
+            APK_SRC="app/build/outputs/apk/debug/app-debug.apk"
+            if [ ! -f "${APK_SRC}" ]; then
+              APK_SRC=$(find app/build/outputs/apk -name '*.apk' -type f | head -n 1 || true)
+            fi
+            test -f "${APK_SRC}"
+            cp "${APK_SRC}" "${OUT_DIR}/${APK_FILENAME}"
           fi
 
       - name: Upload APK as GitHub Actions Artifact

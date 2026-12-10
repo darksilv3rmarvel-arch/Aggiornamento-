@@ -1354,7 +1354,7 @@ export function registerGithubProvisioningRoutes(
     res.json({ ok: true });
   });
 
-  // 7. Create Nova-Android repo ONLY after explicit user account confirmation + push Android/Actions pipeline
+  // 7. Create Aggiornamento- repo ONLY after explicit user account confirmation + push Android/Actions pipeline
   app.post('/api/github/provision-repo', ...managerChain, async (req: Request, res: Response) => {
     const session = getSessionFromRequest(req);
     if (!session) {
@@ -1371,7 +1371,7 @@ export function registerGithubProvisioningRoutes(
       return;
     }
 
-    const repoName = sanitizeRepoName(req.body?.repoName || 'Nova-Android') || 'Nova-Android';
+    const repoName = sanitizeRepoName(req.body?.repoName || 'Aggiornamento-') || 'Aggiornamento-';
     const requestedVisibility: 'private' | 'public' =
       req.body?.visibility === 'public' ? 'public' : 'private';
     const triggerFirstBuild = Boolean(req.body?.triggerFirstBuild);

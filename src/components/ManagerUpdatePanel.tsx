@@ -808,7 +808,7 @@ export const ManagerUpdatePanel: React.FC<ManagerUpdatePanelProps> = ({
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <label htmlFor="manager-central-repo" className="text-xs font-semibold text-[#EDF1FA]">
-            Repository GitHub ufficiale (`proprietario/Nova-Android`)
+            Repository GitHub ufficiale (`proprietario/Aggiornamento-`)
           </label>
           {state?.latestWorkflowRun?.htmlUrl && (
             <a
@@ -830,7 +830,7 @@ export const ManagerUpdatePanel: React.FC<ManagerUpdatePanelProps> = ({
             type="text"
             value={repoInput}
             onChange={(e) => setRepoInput(e.target.value)}
-            placeholder="es. darksilv3rmarvel-arch/Nova-Android"
+            placeholder="es. darksilv3rmarvel-arch/Aggiornamento-"
             className="min-h-[42px] flex-1 rounded-xl border border-white/12 bg-[#121826] px-3.5 py-2 text-xs text-[#EDF1FA] placeholder:text-[#64748B] focus:border-[#4F6DF5] focus:outline-none"
           />
           <button

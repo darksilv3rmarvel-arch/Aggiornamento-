@@ -3,7 +3,7 @@
 Tutte le modifiche rilevanti del progetto NOVA vengono registrate in questo file insieme a `version.json`.
 
 ## [1.1.0] (build 2) — 2026-12-09
-Sistema permanente di aggiornamento, versionamento, pre-check build, sincronizzazione GitHub Nova-Android e distribuzione iPhone/Android.
+Sistema permanente di aggiornamento, versionamento, pre-check build, sincronizzazione GitHub Aggiornamento- e distribuzione iPhone/Android.
 
 - Introdotti `version.json`, `CHANGELOG.md` e `NOVA_UPDATE_POLICY.md` come fonte unica di versionamento
 - Flusso Manager **CARICA AGGIORNAMENTO** con analisi diff file, verifica completezza progetto e build reale prima del push

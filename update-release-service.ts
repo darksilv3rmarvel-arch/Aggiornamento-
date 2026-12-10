@@ -983,7 +983,7 @@ export function registerUpdateReleaseRoutes(
       if (!rawRepoOrDefault && !directUrl) {
         res.status(400).json({
           error:
-            'Collega prima il repository GitHub (es. utente/Nova-Android) oppure specifica un URL HTTPS APK valido.',
+            'Collega prima il repository GitHub (es. darksilv3rmarvel-arch/Aggiornamento-) oppure specifica un URL HTTPS APK valido.',
         });
         return;
       }

@@ -253,20 +253,20 @@ export const GithubNovaConnector: React.FC<GithubNovaConnectorProps> = ({
         },
         body: JSON.stringify({
           confirmedLogin: status.user.login,
-          repoName: 'Nova-Android',
+          repoName: 'Aggiornamento-',
           visibility,
           triggerFirstBuild,
         }),
       });
       const data = (await resp.json()) as ProvisionResult & { error?: string };
       if (!resp.ok || !data.ok) {
-        throw new Error(data.error || 'Creazione o configurazione di Nova-Android non riuscita.');
+        throw new Error(data.error || 'Creazione o configurazione di Aggiornamento- non riuscita.');
       }
       setProvisionResult(data);
       onRepoLinked(data.fullName);
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : 'Errore durante la creazione di Nova-Android.'
+        err instanceof Error ? err.message : 'Errore durante la creazione di Aggiornamento-.'
       );
     } finally {
       setIsProvisioning(false);
@@ -336,7 +336,7 @@ export const GithubNovaConnector: React.FC<GithubNovaConnectorProps> = ({
           </span>
           <div>
             <h3 className="text-sm sm:text-base font-semibold text-[#EDF1FA]">
-              Collegamento account GitHub dedicato &amp; repository Nova-Android
+              Collegamento account GitHub dedicato &amp; repository Aggiornamento-
             </h3>
             <p className="mt-0.5 text-xs text-[#9BAAC4]">
               {isLoadingStatus
@@ -372,7 +372,7 @@ export const GithubNovaConnector: React.FC<GithubNovaConnectorProps> = ({
                   {status?.workspaceGitConnected === false
                     ? 'In questo ambiente non è presente alcun account GitHub collegato né remoto Git salvato. '
                     : ''}
-                  NOVA non utilizzerà mai automaticamente altri account GitHub usati per altri progetti: potrai scegliere, verificare e confermare esplicitamente l’account dedicato prima che venga creato <span className="font-mono text-[#EDF1FA]">Nova-Android</span>. Nessuna password o codice verrà mai chiesto in chat.
+                  NOVA non utilizzerà mai automaticamente altri account GitHub usati per altri progetti: potrai scegliere, verificare e confermare esplicitamente l’account dedicato prima che venga creato <span className="font-mono text-[#EDF1FA]">Aggiornamento-</span>. Nessuna password o codice verrà mai chiesto in chat.
                 </p>
               </div>
             </div>
@@ -478,7 +478,7 @@ export const GithubNovaConnector: React.FC<GithubNovaConnectorProps> = ({
                     className="mt-0.5 h-4 w-4 accent-[#4F6DF5]"
                   />
                   <span>
-                    Confermo esplicitamente che <strong className="font-mono">@{status.user.login}</strong> è l’account GitHub dedicato a NOVA e voglio creare/configurare su questo account il repository <strong className="font-mono">Nova-Android</strong>.
+                    Confermo esplicitamente che <strong className="font-mono">@{status.user.login}</strong> è l’account GitHub dedicato a NOVA e voglio creare/configurare su questo account il repository <strong className="font-mono">Aggiornamento-</strong>.
                   </span>
                 </label>
 
@@ -503,12 +503,12 @@ export const GithubNovaConnector: React.FC<GithubNovaConnectorProps> = ({
                   {isProvisioning ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>Creazione repository Nova-Android e workflow APK...</span>
+                      <span>Creazione repository Aggiornamento- e workflow APK...</span>
                     </>
                   ) : (
                     <>
                       <Rocket className="h-4 w-4" />
-                      <span>Crea Nova-Android e configura GitHub Actions APK</span>
+                      <span>Crea Aggiornamento- e configura GitHub Actions APK</span>
                     </>
                   )}
                 </button>
@@ -564,7 +564,7 @@ export const GithubNovaConnector: React.FC<GithubNovaConnectorProps> = ({
             <div className="rounded-xl border border-white/10 bg-[#121826] p-4 space-y-4">
               <div className="space-y-2">
                 <p className="text-xs font-semibold text-[#EDF1FA]">
-                  2. Scegli visibilità e autorizzazioni minime per Nova-Android
+                  2. Scegli visibilità e autorizzazioni minime per Aggiornamento-
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <button
@@ -623,7 +623,7 @@ export const GithubNovaConnector: React.FC<GithubNovaConnectorProps> = ({
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                     <div>
                       <p className="font-semibold">
-                        Token server GitHub rilevato per {status.configuredEnvRepo || 'darksilv3rmarvel-arch/Nova-Android'}
+                        Token server GitHub rilevato per {status.configuredEnvRepo || 'darksilv3rmarvel-arch/Aggiornamento-'}
                       </p>
                       <p className="mt-0.5 text-emerald-100/80">
                         Puoi caricare subito tutti i file estratti di NOVA sul repository e avviare la prima compilazione APK con pubblicazione nella Release.
@@ -644,7 +644,7 @@ export const GithubNovaConnector: React.FC<GithubNovaConnectorProps> = ({
                     ) : (
                       <>
                         <Rocket className="h-4 w-4" />
-                        <span>Carica progetto su Nova-Android e avvia build APK</span>
+                        <span>Carica progetto su Aggiornamento- e avvia build APK</span>
                       </>
                     )}
                   </button>
@@ -711,7 +711,7 @@ export const GithubNovaConnector: React.FC<GithubNovaConnectorProps> = ({
                           Collega in 1 passaggio con Token GitHub (oppure OAuth App) in Studio Secrets
                         </p>
                         <p className="mt-0.5 text-amber-100/80">
-                          Metodo più rapido: crea su GitHub un <strong>Fine-grained Personal Access Token</strong> solo su <code className="font-mono">Nova-Android</code> con permessi <code className="font-mono">Contents: Read &amp; Write</code>, <code className="font-mono">Workflows: Read &amp; Write</code> e <code className="font-mono">Actions: Read &amp; Write</code>, salvalo in AI Studio → Settings → Secrets come <code className="font-mono">GITHUB_SYNC_TOKEN</code> e premi <strong>Ricontrolla</strong>. In alternativa puoi configurare OAuth con <code className="font-mono">GITHUB_CLIENT_ID</code> e <code className="font-mono">GITHUB_CLIENT_SECRET</code>:
+                          Metodo più rapido: crea su GitHub un <strong>Fine-grained Personal Access Token</strong> solo su <code className="font-mono">Aggiornamento-</code> con permessi <code className="font-mono">Contents: Read &amp; Write</code>, <code className="font-mono">Workflows: Read &amp; Write</code> e <code className="font-mono">Actions: Read &amp; Write</code>, salvalo in AI Studio → Settings → Secrets come <code className="font-mono">GITHUB_SYNC_TOKEN</code> e premi <strong>Ricontrolla</strong>. In alternativa puoi configurare OAuth con <code className="font-mono">GITHUB_CLIENT_ID</code> e <code className="font-mono">GITHUB_CLIENT_SECRET</code>:
                         </p>
                       </div>
                     </div>

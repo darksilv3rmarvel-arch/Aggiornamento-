@@ -75,7 +75,7 @@ const DEFAULT_VERSION_MANIFEST: VersionManifest = {
   lastPublishedWebVersion: '1.1.0',
   lastPublishedWebCode: 2,
   lastPublishedWebAt: '2026-12-09T21:10:00.000Z',
-  lastSyncedGithubRepo: 'darksilv3rmarvel-arch/Nova-Android',
+  lastSyncedGithubRepo: 'darksilv3rmarvel-arch/Aggiornamento-',
   lastSyncedGithubBranch: 'main',
   lastSyncedGithubVersion: null,
   lastSyncedGithubCode: null,

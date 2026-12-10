@@ -2,17 +2,22 @@ import groovy.json.JsonSlurper
 
 apply plugin: 'com.android.application'
 
-def versionManifestFile = rootProject.file('../version.json')
-def versionManifest = versionManifestFile.exists()
-    ? new JsonSlurper().parse(versionManifestFile)
-    : null
-
-def defaultVersionCode = (versionManifest?.versionCode instanceof Number && versionManifest.versionCode >= 1)
-    ? versionManifest.versionCode.toInteger()
-    : 1
-def defaultVersionName = (versionManifest?.versionName instanceof String && versionManifest.versionName.trim())
-    ? versionManifest.versionName.trim()
-    : '1.0.0'
+def defaultVersionCode = 1
+def defaultVersionName = '1.0.0'
+try {
+    def versionManifestFile = rootProject.file('../version.json')
+    if (versionManifestFile.exists()) {
+        def versionManifest = new JsonSlurper().parse(versionManifestFile)
+        if (versionManifest?.versionCode instanceof Number && versionManifest.versionCode >= 1) {
+            defaultVersionCode = versionManifest.versionCode.toInteger()
+        }
+        if (versionManifest?.versionName instanceof String && versionManifest.versionName.trim()) {
+            defaultVersionName = versionManifest.versionName.trim()
+        }
+    }
+} catch (Exception ignored) {
+    logger.info("Unable to parse ../version.json, falling back to default version metadata.")
+}
 
 def novaVersionCodeProp = project.findProperty('NOVA_VERSION_CODE') ?: System.getenv('NOVA_VERSION_CODE')
 def novaVersionCode = (novaVersionCodeProp && novaVersionCodeProp.toString().isInteger())

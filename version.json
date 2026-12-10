@@ -7,7 +7,7 @@
   "lastPublishedWebVersion": "1.1.0",
   "lastPublishedWebCode": 2,
   "lastPublishedWebAt": "2026-12-09T21:10:00.000Z",
-  "lastSyncedGithubRepo": "darksilv3rmarvel-arch/Nova-Android",
+  "lastSyncedGithubRepo": "darksilv3rmarvel-arch/Aggiornamento-",
   "lastSyncedGithubBranch": "main",
   "lastSyncedGithubVersion": null,
   "lastSyncedGithubCode": null,
@@ -15,7 +15,7 @@
   "lastSyncedGithubAt": null,
   "pendingChanges": [
     "Sistema permanente di raccolta modifiche, versionamento centralizzato (version.json / CHANGELOG.md) e policy NOVA_UPDATE_POLICY.md",
-    "Verifica pre-pubblicazione TypeScript/Vite build e diff completo verso GitHub darksilv3rmarvel-arch/Nova-Android",
+    "Verifica pre-pubblicazione TypeScript/Vite build e diff completo verso GitHub darksilv3rmarvel-arch/Aggiornamento-",
     "Aggiornamento live Web/PWA su iPhone Safari e Android Chrome + pipeline APK/AAB Android Capacitor"
   ],
   "history": [
@@ -23,7 +23,7 @@
       "versionName": "1.1.0",
       "versionCode": 2,
       "date": "2026-12-09T21:10:00.000Z",
-      "summary": "Sistema permanente di aggiornamento, versionamento, pre-check build, sincronizzazione GitHub Nova-Android e distribuzione iPhone/Android.",
+      "summary": "Sistema permanente di aggiornamento, versionamento, pre-check build, sincronizzazione GitHub Aggiornamento- e distribuzione iPhone/Android.",
       "changes": [
         "Introdotti version.json, CHANGELOG.md e NOVA_UPDATE_POLICY.md come fonte unica di versionamento",
         "Flusso Manager CARICA AGGIORNAMENTO con analisi diff file, verifica completezza progetto e build reale prima del push",

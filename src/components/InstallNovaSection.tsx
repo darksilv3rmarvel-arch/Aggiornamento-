@@ -89,7 +89,7 @@ export const InstallNovaSection: React.FC<InstallNovaSectionProps> = ({ isManage
       }`;
     }
     if (releaseInfo.reason === 'no_release_yet') {
-      return `Repository collegato (${savedSource || 'darksilv3rmarvel-arch/Nova-Android'}), ma nessuna Release APK è ancora pubblicata. Carica i file di NOVA nel repository e avvia GitHub Actions → Build NOVA AI Android APK (con create_release: true).`;
+      return `Repository collegato (${savedSource || 'darksilv3rmarvel-arch/Aggiornamento-'}), ma nessuna Release APK è ancora pubblicata. Carica i file di NOVA nel repository e avvia GitHub Actions → Build NOVA AI Android APK (con create_release: true).`;
     }
     if (releaseInfo.reason === 'no_apk_asset') {
       return `Release trovata (${releaseInfo.version || 'senza tag'}), ma nessun file .apk allegato è stato individuato.`;

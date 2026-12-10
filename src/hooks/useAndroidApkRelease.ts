@@ -30,7 +30,7 @@ const INITIAL_RELEASE_STATE: AndroidReleaseInfo = {
   reason: 'checking',
 };
 
-export const DEFAULT_ANDROID_GITHUB_REPO = 'darksilv3rmarvel-arch/Nova-Android';
+export const DEFAULT_ANDROID_GITHUB_REPO = 'darksilv3rmarvel-arch/Aggiornamento-';
 
 export function normalizeAndroidReleaseSource(raw: string): string {
   let trimmed = raw.trim();

@@ -5,7 +5,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/darksilv3rmarvel-arch/Nova-Android.git"
+    "url": "https://github.com/darksilv3rmarvel-arch/Aggiornamento-.git"
   },
   "scripts": {
     "dev": "tsx server.ts",

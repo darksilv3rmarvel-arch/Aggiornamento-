@@ -1331,29 +1331,8 @@ export async function createNovaApp(options: CreateNovaAppOptions = {}) {
   });
 
   app.get('/api/release/android/download', async (req: Request, res: Response) => {
-    const userAgent = String(req.headers['user-agent'] || '').toLowerCase();
-    const isIosBrowser = /\b(iphone|ipad|ipod)\b/.test(userAgent);
     const baseUrl = resolvePublicBaseUrl(req);
     const installSectionUrl = baseUrl ? `${baseUrl}/#installa-nova` : '/#installa-nova';
-
-    if (isIosBrowser && req.accepts(['html', 'json']) === 'html') {
-      res.status(400).type('text/html; charset=utf-8').send(`<!doctype html>
-<html lang="it">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Link riservato solo ad Android</title>
-</head>
-<body style="font-family:system-ui,sans-serif;background:#0B0F19;color:#EDF1FA;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;">
-  <div style="max-width:460px;width:100%;padding:24px;border-radius:16px;background:#121826;border:1px solid rgba(255,255,255,0.12);">
-    <h1 style="margin:0 0 8px;font-size:18px;">Link di download riservato solo ad Android</h1>
-    <p style="margin:0 0 16px;color:#9BAAC4;font-size:14px;line-height:1.5;">I file <code style="color:#CBD5E1;">.apk</code> funzionano esclusivamente su dispositivi Android. Su iPhone e iPad puoi installare NOVA direttamente da Safari.</p>
-    <a href="${installSectionUrl}" style="display:inline-block;padding:11px 16px;border-radius:10px;background:#4F6DF5;color:#fff;text-decoration:none;font-weight:600;font-size:14px;">Installa su iPhone (Safari)</a>
-  </div>
-</body>
-</html>`);
-      return;
-    }
 
     const resolved = await resolveAndroidApkRelease(req);
     if (resolved.available && resolved.verified && resolved.downloadUrl) {
