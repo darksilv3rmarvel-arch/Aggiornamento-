@@ -1,0 +1,883 @@
+{
+  "entities": {
+    "NovaProfile": {
+      "title": "NovaProfile",
+      "description": "Personal account configuration, NOVA identity, voice preference, and Code Lab state for a single authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 320
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "identityName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "personality": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "voiceName": {
+          "type": "string",
+          "enum": ["Kore", "Zephyr", "Puck", "Charon", "Fenrir"]
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "language": {
+          "type": "string",
+          "enum": ["HTML", "JavaScript", "CSS", "Python", "JSON"]
+        },
+        "photoRequest": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "activeChatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "email",
+        "identityName",
+        "personality",
+        "voiceName",
+        "code",
+        "filename",
+        "language",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NovaMemoryDoc": {
+      "title": "NovaMemoryDoc",
+      "description": "A personal memory entry saved by NOVA or the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "text", "category", "date", "createdAt", "updatedAt"]
+    },
+    "NovaProjectDoc": {
+      "title": "NovaProjectDoc",
+      "description": "A personal project organized within NOVA.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["attivo", "in pausa", "completato"]
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "description", "status", "date", "createdAt", "updatedAt"]
+    },
+    "NovaTaskDoc": {
+      "title": "NovaTaskDoc",
+      "description": "A personal task item managed in NOVA.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "done": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "text", "done", "createdAt", "updatedAt"]
+    },
+    "NovaChatSessionDoc": {
+      "title": "NovaChatSessionDoc",
+      "description": "An individual NOVA chat thread with start timestamp, title, and bookmark/memorized state.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "startedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lastActivityAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "startedAt", "lastActivityAt", "pinned", "createdAt", "updatedAt"]
+    },
+    "NovaMessageDoc": {
+      "title": "NovaMessageDoc",
+      "description": "A chat message synced to the user's personal NOVA history.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "modelUsed": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "isError": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "role", "text", "date", "createdAt", "updatedAt"]
+    },
+    "NovaApprovedRelease": {
+      "title": "NovaApprovedRelease",
+      "description": "Central Manager-approved Android APK release metadata read by authenticated NOVA devices.",
+      "type": "object",
+      "properties": {
+        "versionName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "versionCode": {
+          "type": "number"
+        },
+        "changelog": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "apkUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 1000
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "assetName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "sourceRepo": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "approvedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "publishedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "versionName",
+        "versionCode",
+        "changelog",
+        "apkUrl",
+        "sha256",
+        "assetName",
+        "approvedByUid",
+        "publishedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NovaAdminReleaseWorkspace": {
+      "title": "NovaAdminReleaseWorkspace",
+      "description": "Manager-only GitHub source configuration and staged candidate build state before approval.",
+      "type": "object",
+      "properties": {
+        "githubRepo": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "candidateVersionName": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "candidateVersionCode": {
+          "type": "number"
+        },
+        "candidateApkUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "candidateSha256": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "candidateAssetName": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "candidateSizeBytes": {
+          "type": "number"
+        },
+        "candidateChangelog": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "buildStatus": {
+          "type": "string",
+          "enum": ["idle", "building", "verified_candidate", "published", "error"]
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["buildStatus", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "NovaDeviceToken": {
+      "title": "NovaDeviceToken",
+      "description": "FCM push notification registration and installed version info for an individual user device.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["android", "web", "ios"]
+        },
+        "fcmToken": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "appVersionName": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "appVersionCode": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "platform", "createdAt", "updatedAt"]
+    },
+    "NovaAdminRecord": {
+      "title": "NovaAdminRecord",
+      "description": "Trusted server-managed admin record for delegated Manager access.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedByUid", "createdAt", "updatedAt"]
+    },
+    "NovaUserAccount": {
+      "title": "NovaUserAccount",
+      "description": "Account registry entry storing verified user role (MANAGER or USER), active/disabled status, and login metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 320
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["MANAGER", "USER"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "disabled"]
+        },
+        "emailVerified": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "role",
+        "status",
+        "emailVerified",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NovaAccountInvite": {
+      "title": "NovaAccountInvite",
+      "description": "Manager-issued invitation record for onboarding new users.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 320
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "intendedRole": {
+          "type": "string",
+          "enum": ["MANAGER", "USER"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "revoked"]
+        },
+        "invitedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "acceptedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "email",
+        "displayName",
+        "intendedRole",
+        "status",
+        "invitedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NovaGlobalConfig": {
+      "title": "NovaGlobalConfig",
+      "description": "Manager-controlled global NOVA assistant configuration and feature access settings.",
+      "type": "object",
+      "properties": {
+        "identityName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "personality": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "voiceName": {
+          "type": "string",
+          "enum": ["Kore", "Zephyr", "Puck", "Charon", "Fenrir"]
+        },
+        "allowPublicSignup": {
+          "type": "boolean"
+        },
+        "userCanUseCodePreview": {
+          "type": "boolean"
+        },
+        "userCanUseBuilderPreview": {
+          "type": "boolean"
+        },
+        "maintenanceNotice": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "identityName",
+        "personality",
+        "voiceName",
+        "allowPublicSignup",
+        "userCanUseCodePreview",
+        "userCanUseBuilderPreview",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NovaUsageDaily": {
+      "title": "NovaUsageDaily",
+      "description": "Manager-only aggregated daily active user count and AI token consumption statistics.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "activeUsers": {
+          "type": "number"
+        },
+        "aiRequests": {
+          "type": "number"
+        },
+        "promptTokens": {
+          "type": "number"
+        },
+        "completionTokens": {
+          "type": "number"
+        },
+        "totalTokens": {
+          "type": "number"
+        },
+        "chatTokens": {
+          "type": "number"
+        },
+        "voiceTokens": {
+          "type": "number"
+        },
+        "photoTokens": {
+          "type": "number"
+        },
+        "codeTokens": {
+          "type": "number"
+        },
+        "memoryTokens": {
+          "type": "number"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "date",
+        "activeUsers",
+        "aiRequests",
+        "promptTokens",
+        "completionTokens",
+        "totalTokens",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NovaUserPreferences": {
+      "title": "NovaUserPreferences",
+      "description": "Personal assistant model, voice, and dictation settings for verified or anonymous Firebase users.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "preferredModel": {
+          "type": "string",
+          "enum": ["auto", "gemini-4-hydrogen", "gemini-3.1-flash-lite"]
+        },
+        "autoSpeak": {
+          "type": "boolean"
+        },
+        "autoSwitchOn503": {
+          "type": "boolean"
+        },
+        "dictationLanguage": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "preferredModel",
+        "autoSpeak",
+        "autoSwitchOn503",
+        "dictationLanguage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NovaUserUsageStats": {
+      "title": "NovaUserUsageStats",
+      "description": "Per-user summary usage metrics (chats, messages, projects, memories, platform) isolated under the owner UID.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionsCount": {
+          "type": "integer"
+        },
+        "messagesCount": {
+          "type": "integer"
+        },
+        "projectsCount": {
+          "type": "integer"
+        },
+        "memoriesCount": {
+          "type": "integer"
+        },
+        "tasksCount": {
+          "type": "integer"
+        },
+        "lastPlatform": {
+          "type": "string",
+          "enum": ["web", "android", "pwa"]
+        },
+        "isAnonymousSession": {
+          "type": "boolean"
+        },
+        "lastActiveAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "sessionsCount",
+        "messagesCount",
+        "projectsCount",
+        "memoriesCount",
+        "tasksCount",
+        "lastPlatform",
+        "isAnonymousSession",
+        "lastActiveAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/{profileId}": {
+      "schema": { "$ref": "#/entities/NovaProfile" },
+      "description": "Private personal NOVA account profile, identity, activeChatId, and Code Lab state isolated under the owner UID."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/NovaMemoryDoc" },
+      "description": "Personal semantic memories belonging strictly to the authenticated or anonymous owner user."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/NovaProjectDoc" },
+      "description": "User-created projects synchronized across sessions under the owner UID."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/NovaTaskDoc" },
+      "description": "User task checklist items synchronized under the owner UID."
+    },
+    "/users/{userId}/chatSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/NovaChatSessionDoc" },
+      "description": "Individual chat sessions owned strictly by the authenticated or anonymous owner UID."
+    },
+    "/users/{userId}/conversations/{messageId}": {
+      "schema": { "$ref": "#/entities/NovaMessageDoc" },
+      "description": "Synchronized chat message history belonging strictly to the owner UID."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/NovaUserPreferences" },
+      "description": "Personal assistant preferences saved under /users/{userId}/settings/preferences."
+    },
+    "/users/{userId}/usage/{usageId}": {
+      "schema": { "$ref": "#/entities/NovaUserUsageStats" },
+      "description": "Per-user summary usage metrics saved under /users/{userId}/usage/stats."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/NovaDeviceToken" },
+      "description": "Device registration for FCM push notifications and installed version tracking."
+    },
+    "/appMeta/{metaId}": {
+      "schema": { "$ref": "#/entities/NovaApprovedRelease" },
+      "description": "Central approved release metadata readable by verified authenticated NOVA users."
+    },
+    "/adminMeta/{metaId}": {
+      "schema": { "$ref": "#/entities/NovaAdminReleaseWorkspace" },
+      "description": "Manager-only release staging and GitHub repository configuration."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/NovaAdminRecord" },
+      "description": "Delegated Manager allowlist documents managed only by existing verified admins."
+    },
+    "/userAccounts/{userId}": {
+      "schema": { "$ref": "#/entities/NovaUserAccount" },
+      "description": "Authoritative user account directory storing role, active/disabled status, and profile metadata."
+    },
+    "/accountInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/NovaAccountInvite" },
+      "description": "Manager-managed user invitations and pending onboarding metadata."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/NovaGlobalConfig" },
+      "description": "Manager-controlled global NOVA assistant settings and feature flags."
+    },
+    "/usageDaily/{dateKey}": {
+      "schema": { "$ref": "#/entities/NovaUsageDaily" },
+      "description": "Manager-only daily active users and AI token consumption metrics indexed by YYYY-MM-DD."
+    }
+  }
+}

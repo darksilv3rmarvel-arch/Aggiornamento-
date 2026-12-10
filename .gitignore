@@ -1,0 +1,49 @@
+# Dependencies & Build Outputs
+node_modules/
+build/
+dist/
+coverage/
+
+# OS & Logs
+.DS_Store
+*.log
+
+# Environment & Server Secrets
+.env*
+!.env.example
+*service-account*.json
+*firebase-adminsdk*.json
+*.pem
+*.key
+
+# Android / Gradle Build & Generated Capacitor Assets
+.gradle/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+android/capacitor-cordova-android-plugins/
+android/local.properties
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Android Signing Credentials
+*.jks
+*.keystore
+keystore.properties
+key.properties
+signing.properties
+
+# IDE & AI Studio Internal Metadata
+.aistudio/
+.idea/
+*.iml
+.vscode/
+
+# Server Runtime & Personal Export Data
+.nova-server-data/
+nucleo_locale/
+

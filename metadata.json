@@ -1,0 +1,6 @@
+{
+  "name": "NOVA AI",
+  "description": "Intelligenza artificiale personale con memoria semantica automatica, laboratorio codice AI, studio fotografico, voce bidirezionale e supporto PWA.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
